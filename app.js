@@ -790,6 +790,12 @@ function attachPageEvents() {
       openServiceApplication(button.dataset.serviceApplication);
     });
   });
+  document.querySelectorAll("[data-external-url]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.location.assign(button.dataset.externalUrl);
+    });
+  });
   applicationService.addEventListener("change", () => {
     activeApplicationService = applicationService.value;
     document.querySelector("#application-title").textContent = t(
@@ -1043,4 +1049,5 @@ window.addEventListener("languagechange", () => {
     .forEach((card) => listingGrid.append(card));
 });
 void initializeSupabase();
+    
   
